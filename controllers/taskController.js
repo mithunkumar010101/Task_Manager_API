@@ -3,12 +3,13 @@ import {Task} from "../models/taskModel.js";
 
 export const createTask = async (req, res) => {
   try {
-    const { title, description } = req.body;
+    const { title, description , status } = req.body;
 
-    // userId verifyToken middleware se aayega
+    
     const task = new Task({
       title,
       description,
+      status,
       userId: req.userId,
     });
 
@@ -26,7 +27,7 @@ export const createTask = async (req, res) => {
 
 export const readTask = async (req, res) => {
   try {
-    // Only logged-in user's tasks
+    
     const tasks = await Task.find({ userId: req.userId });
 
     res.status(200).json({
@@ -45,7 +46,7 @@ export const updateTask = async (req, res) => {
     const { title, description, status } = req.body;
 
     const updatedTask = await Task.findOneAndUpdate(
-      { _id: id, userId: req.userId }, // ensure only owner updates
+      { _id: id, userId: req.userId }, 
       { title, description, status },
       { new: true }
     );
